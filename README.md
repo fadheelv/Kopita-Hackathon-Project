@@ -34,7 +34,7 @@ The system provides:
 
 ## My Role
 
-**Software Developer & System Analyst**
+**Full Stack Developer & System Analyst**
 
 ### Responsibilities
 
