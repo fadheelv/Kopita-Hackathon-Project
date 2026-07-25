@@ -2,19 +2,19 @@
 
 ## Overview
 
-Kopita is a full stack web application developed during a hackathon to modernize cooperative operations through digital membership management, financial transparency, and member engagement.
+Kopita is a full stack web application developed during the Digital Cooperative Expo 2026 Hackathon to modernize cooperative operations through digital membership management, financial transparency, and member engagement.
 
 The platform enables cooperative members to access savings information, transaction history, digital membership services, and participate in organizational activities through an integrated web application.
 
-This repository is maintained as a portfolio project.
+The project was selected as a **Finalist** in the **Digital Cooperative Expo 2026 Hackathon**.
 
 ---
 
 ## Business Problem
 
-Many cooperatives still rely on manual processes that limit transparency, reduce member participation, and make information difficult to access.
+Many cooperatives still rely on manual and fragmented processes for member registration, savings management, transaction recording, and information sharing. These challenges reduce operational efficiency, limit transparency, and decrease member participation.
 
-Kopita addresses these challenges by providing a centralized digital platform that improves operational efficiency, transparency, and member engagement.
+Kopita addresses these challenges by providing a centralized digital platform that improves cooperative transparency, streamlines administrative processes, and enhances member engagement.
 
 ---
 
@@ -38,13 +38,13 @@ The system provides:
 
 ### Responsibilities
 
-- Conducted business requirement analysis.
-- Designed system workflows and database schema.
-- Developed approximately **80% of the application**.
-- Implemented frontend and backend features.
+- Conducted business requirement analysis and translated business needs into functional system requirements.
+- Designed and developed approximately **25 relational database tables** supporting cooperative operations.
+- Designed system workflows and database architecture.
+- Developed approximately **80% of the application**, including frontend and backend implementation.
 - Integrated Supabase Authentication and PostgreSQL.
 - Developed RESTful API integration.
-- Collaborated with team members during the hackathon.
+- Collaborated with team members throughout the hackathon.
 
 ---
 
@@ -143,6 +143,12 @@ Developed as a hackathon team project.
 - Frontend Development
 - Backend Development
 - REST API Integration
+
+---
+
+## Achievement
+
+**Finalist** – Digital Cooperative Expo 2026 Hackathon
 
 ---
 
