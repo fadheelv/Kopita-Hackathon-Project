@@ -1,5 +1,7 @@
 # Kopita – Digital Cooperative Trust & Participation Platform
 
+**[Open the demo](https://kopita-demo.vercel.app)**, no account needed. The data is made up.
+
 ## Overview
 
 Kopita is a full stack web application developed during the Digital Cooperative Expo 2026 Hackathon to modernize cooperative operations through digital membership management, financial transparency, and member engagement.
