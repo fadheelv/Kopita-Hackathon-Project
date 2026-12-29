@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
   Bell,
@@ -343,10 +343,10 @@ function MemberDashboard() {
             <CardContent className="p-6">
               <h3 className="font-display text-lg font-semibold">Aksi Cepat</h3>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <QuickAction icon={VoteIcon} label="Voting Aktif" desc={`${data?.votingAktif ?? 0} sesi voting terbuka`} />
-                <QuickAction icon={Users} label="Buka Forum" desc="Diskusi warga" />
-                <QuickAction icon={Coins} label="Riwayat Simpanan" desc="Semua transaksi" />
-                <QuickAction icon={HandCoins} label="Detail SHU" desc="Proyeksi & distribusi" />
+                <QuickAction icon={VoteIcon} to="/cooperative" label="Voting Aktif" desc={`${data?.votingAktif ?? 0} sesi voting terbuka`} />
+                <QuickAction icon={Users} to="/forum" label="Buka Forum" desc="Diskusi warga" />
+                <QuickAction icon={Coins} to="/cooperative" label="Riwayat Simpanan" desc="Semua transaksi" />
+                <QuickAction icon={HandCoins} to="/cooperative" label="Detail SHU" desc="Proyeksi & distribusi" />
               </div>
             </CardContent>
           </Card>
@@ -419,26 +419,31 @@ function SummaryCard({
 }
 
 function QuickAction({
+  to,
   icon: Icon,
   label,
   desc,
 }: {
+  to: "/cooperative" | "/forum";
   icon: React.ComponentType<{ className?: string }>;
   label: string;
   desc: string;
 }) {
   return (
     <Button
+      asChild
       variant="outline"
       className="h-auto w-full justify-start gap-4 rounded-xl border-border/60 bg-card p-4 text-left hover:bg-muted"
     >
-      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
-        <Icon className="h-5 w-5" />
-      </div>
-      <div>
-        <div className="text-sm font-semibold">{label}</div>
-        <div className="text-xs font-normal text-muted-foreground">{desc}</div>
-      </div>
+      <Link to={to}>
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
+          <Icon className="h-5 w-5" />
+        </div>
+        <div>
+          <div className="text-sm font-semibold">{label}</div>
+          <div className="text-xs font-normal text-muted-foreground">{desc}</div>
+        </div>
+      </Link>
     </Button>
   );
 }

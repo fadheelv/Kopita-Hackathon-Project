@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
+import { IS_DEMO } from "@/demo/config";
 import { compactNumber } from "@/lib/format";
 
 
@@ -145,8 +146,9 @@ function Home() {
      <StatsBand stats={stats} />
      <Benefits />
      <DashboardPreview />
-     <Testimonials />
-     <PartnerBand />
+     {/* The quotes and partner names are placeholders, so the public demo leaves them out. */}
+     {!IS_DEMO && <Testimonials />}
+     {!IS_DEMO && <PartnerBand />}
      <CTA />
      <SiteFooter />
    </div>

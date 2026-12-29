@@ -1,5 +1,4 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-// Nav items may point at Phase-2 routes not yet in routeTree; use <a> to avoid type errors.
 import { type ReactNode } from "react";
 import {
   Bell,
@@ -39,10 +38,10 @@ const memberNav: NavItem[] = [
 
 const adminNav: NavItem[] = [
   { to: "/admin", label: "Dashboard", icon: Gauge },
-  { to: "/admin/members", label: "Anggota", icon: Users },
-  { to: "/admin/transactions", label: "Transaksi", icon: Wallet },
-  { to: "/admin/reports", label: "Laporan", icon: FileBarChart2 },
-  { to: "/admin/settings", label: "Pengaturan", icon: Settings },
+  { to: "/admin-members", label: "Anggota", icon: Users },
+  { to: "/admin-transactions", label: "Transaksi", icon: Wallet },
+  { to: "/admin-reports", label: "Laporan", icon: FileBarChart2 },
+  { to: "/admin-settings", label: "Pengaturan", icon: Settings },
 ];
 
 export function AppShell({ children, variant }: { children: ReactNode; variant: "member" | "admin" }) {
@@ -75,9 +74,9 @@ export function AppShell({ children, variant }: { children: ReactNode; variant: 
           {nav.map((n) => {
             const active = path === n.to || (n.to !== "/" && path.startsWith(n.to + "/"));
             return (
-              <a
+              <Link
                 key={n.to}
-                href={n.to}
+                to={n.to}
                 className={cn(
                   "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   active
@@ -87,7 +86,7 @@ export function AppShell({ children, variant }: { children: ReactNode; variant: 
               >
                 <n.icon className="h-4 w-4" />
                 {n.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -131,6 +130,32 @@ export function AppShell({ children, variant }: { children: ReactNode; variant: 
             </Avatar>
           </div>
         </header>
+        <nav
+          aria-label="Menu utama"
+          className="flex gap-1 overflow-x-auto border-b border-border/60 bg-background px-4 py-2 lg:hidden"
+        >
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className={cn(
+                "flex h-11 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium",
+                path === n.to ? "bg-primary text-primary-foreground" : "text-muted-foreground",
+              )}
+            >
+              <n.icon className="h-4 w-4" />
+              {n.label}
+            </Link>
+          ))}
+          <button
+            type="button"
+            onClick={signOut}
+            className="flex h-11 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium text-muted-foreground"
+          >
+            <LogOut className="h-4 w-4" />
+            Keluar
+          </button>
+        </nav>
         <main className="flex-1 px-4 py-8 sm:px-8">{children}</main>
       </div>
     </div>

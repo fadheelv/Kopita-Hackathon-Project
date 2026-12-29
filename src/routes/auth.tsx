@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select";
 import { KopitaLogo } from "@/components/kopita-logo";
 import { supabase } from "@/integrations/supabase/client";
+import { DEMO_ACCOUNTS, IS_DEMO } from "@/demo/config";
 import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
 
 // Kalau app-mu multi-koperasi, kirim koperasi_ref yang benar lewat search
@@ -52,12 +53,14 @@ function PasswordInput({
   placeholder,
   autoComplete,
   required = true,
+  defaultValue,
 }: {
   id: string;
   name: string;
   placeholder?: string;
   autoComplete?: string;
   required?: boolean;
+  defaultValue?: string;
 }) {
   const [visible, setVisible] = useState(false);
   return (
@@ -70,6 +73,7 @@ function PasswordInput({
         minLength={6}
         autoComplete={autoComplete}
         placeholder={placeholder}
+        defaultValue={defaultValue}
         className="pr-10"
       />
       <button
@@ -108,12 +112,13 @@ function AuthPage() {
     setShowForgot(false);
   }, [mode]);
 
-  const onSubmitLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmitLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const identifier = String(fd.get("identifier") ?? "").trim();
-    const password = String(fd.get("password") ?? "");
+    return signIn(String(fd.get("identifier") ?? "").trim(), String(fd.get("password") ?? ""));
+  };
 
+  const signIn = async (identifier: string, password: string) => {
     setLoading(true);
     try {
       const { data: email, error: lookupError } = await supabase.rpc(
@@ -296,20 +301,26 @@ function AuthPage() {
                     Isi data berikut untuk mulai berpartisipasi.
                   </p>
 
+                  {IS_DEMO && (
+                    <p className="mt-4 rounded-xl bg-primary-soft p-4 text-sm text-foreground">
+                      Formulir sudah diisi data contoh. Jangan pakai NIK atau password asli.
+                    </p>
+                  )}
+
                   <form onSubmit={onSubmitRegister} className="mt-6 space-y-4">
                     <div>
                       <Label htmlFor="full_name">Nama Lengkap</Label>
-                      <Input id="full_name" name="full_name" required className="mt-1.5" placeholder="Sari Wulandari" />
+                      <Input id="full_name" name="full_name" defaultValue={IS_DEMO ? "Kirana Contoh" : undefined} required className="mt-1.5" placeholder="Sari Wulandari" />
                     </div>
                     <div>
                       <Label htmlFor="email">Email</Label>
-                      <Input id="email" name="email" type="email" required autoComplete="email" className="mt-1.5" placeholder="nama@desa.id" />
+                      <Input id="email" name="email" defaultValue={IS_DEMO ? "kirana@demo.kopita" : undefined} type="email" required autoComplete="email" className="mt-1.5" placeholder="nama@desa.id" />
                     </div>
                     <div>
                       <Label htmlFor="nik">NIK (Nomor Induk Kependudukan)</Label>
                       <Input
                         id="nik"
-                        name="nik"
+                        name="nik" defaultValue={IS_DEMO ? "0000000000000099" : undefined}
                         required
                         inputMode="numeric"
                         maxLength={16}
@@ -321,7 +332,7 @@ function AuthPage() {
                     </div>
                     <div>
                       <Label htmlFor="jenis_kelamin">Jenis Kelamin</Label>
-                      <Select name="jenis_kelamin" required>
+                      <Select name="jenis_kelamin" defaultValue={IS_DEMO ? "Perempuan" : undefined} required>
                         <SelectTrigger id="jenis_kelamin" className="mt-1.5">
                           <SelectValue placeholder="Pilih jenis kelamin" />
                         </SelectTrigger>
@@ -333,16 +344,16 @@ function AuthPage() {
                     </div>
                     <div>
                       <Label htmlFor="pekerjaan">Pekerjaan</Label>
-                      <Input id="pekerjaan" name="pekerjaan" required className="mt-1.5" placeholder="Petani, Pedagang, dll." />
+                      <Input id="pekerjaan" name="pekerjaan" defaultValue={IS_DEMO ? "Pedagang" : undefined} required className="mt-1.5" placeholder="Petani, Pedagang, dll." />
                     </div>
                     <div>
                       <Label htmlFor="password">Password</Label>
-                      <PasswordInput id="password" name="password" autoComplete="new-password" />
+                      <PasswordInput id="password" name="password" autoComplete="new-password" defaultValue={IS_DEMO ? "contoh123" : undefined} />
                       <p className="mt-1 text-xs text-muted-foreground">Minimal 6 karakter.</p>
                     </div>
                     <div>
                       <Label htmlFor="confirm_password">Konfirmasi Password</Label>
-                      <PasswordInput id="confirm_password" name="confirm_password" autoComplete="new-password" />
+                      <PasswordInput id="confirm_password" name="confirm_password" autoComplete="new-password" defaultValue={IS_DEMO ? "contoh123" : undefined} />
                     </div>
                     <Button type="submit" className="h-11 w-full rounded-xl shadow-soft" disabled={loading}>
                       {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -354,6 +365,20 @@ function AuthPage() {
                 <>
                   <h2 className="mt-6 font-display text-2xl font-semibold">Masuk ke akun Anda</h2>
                   <p className="mt-1 text-sm text-muted-foreground">Selamat datang kembali di Kopita.</p>
+
+                  {IS_DEMO && !showForgot && (
+                    <div className="mt-6 rounded-xl bg-primary-soft p-4">
+                      <p className="text-sm text-foreground">Coba langsung dengan akun contoh, tanpa password.</p>
+                      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                        <Button type="button" className="h-11" disabled={loading} onClick={() => signIn(DEMO_ACCOUNTS.anggota, "")}>
+                          Sebagai anggota
+                        </Button>
+                        <Button type="button" variant="outline" className="h-11" disabled={loading} onClick={() => signIn(DEMO_ACCOUNTS.pengurus, "")}>
+                          Sebagai pengurus
+                        </Button>
+                      </div>
+                    </div>
+                  )}
 
                   {!showForgot ? (
                     <form onSubmit={onSubmitLogin} className="mt-6 space-y-4">
@@ -392,7 +417,7 @@ function AuthPage() {
                         <Label htmlFor="nik_forgot">NIK KTP</Label>
                         <Input
                           id="nik_forgot"
-                          name="nik_forgot"
+                          name="nik_forgot" defaultValue={IS_DEMO ? "0000000000000001" : undefined}
                           required
                           inputMode="numeric"
                           maxLength={16}

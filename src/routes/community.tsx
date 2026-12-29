@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CalendarDays, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { IS_DEMO } from "@/demo/config";
 
 export const Route = createFileRoute("/community")({
   component: Community,
@@ -114,6 +115,7 @@ function Community() {
       </section>
 
       {/* Success stories */}
+      {!IS_DEMO && (
       <section className="border-t border-border/60 bg-card">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-semibold">Cerita Sukses</h2>
@@ -129,6 +131,7 @@ function Community() {
           </div>
         </div>
       </section>
+      )}
 
       <SiteFooter />
     </div>
