@@ -118,6 +118,11 @@ cd Kopita-Hackathon-Project
 
 npm install
 
+# demo with made-up data, no account or keys needed
+VITE_DEMO=1 npm run dev
+
+# or with your own Supabase project
+cp .env.example .env   # then fill in the values
 npm run dev
 ```
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { supabase } from './supabaseClient';
+import { supabase } from "@/integrations/supabase/client";
 export default function Register() {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
